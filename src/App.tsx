@@ -24,6 +24,8 @@ export class App extends Gtk.Application {
   override vfunc_command_line(cmd: Gio.ApplicationCommandLine): number {
     try {
       if (cmd.isRemote) handleRequest(this, cmd);
+      else if (cmd.get_arguments().length > 1)
+        throw new Error("leta-shell is not running");
       else this.main();
     } catch (error) {
       cmd.printerr_literal(`${error}\n`);
