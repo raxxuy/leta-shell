@@ -24,10 +24,13 @@ export const createWallpaper = (
     const cancellable = new Gio.Cancellable();
     onCleanup(() => cancellable.cancel());
 
-    const width = Math.round(geometry().width * scale());
-    const height = Math.round(geometry().height * scale());
+    const { width, height } = geometry();
 
-    resizeImage(source, width, height)
+    resizeImage(
+      source,
+      Math.round(width * scale()),
+      Math.round(height * scale()),
+    )
       .then((output) => {
         if (!cancellable.is_cancelled()) setFile(Gio.File.new_for_path(output));
       })
