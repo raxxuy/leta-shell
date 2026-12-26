@@ -1,7 +1,11 @@
-/* biome-ignore-all lint/correctness/noUnknownTypeSelector: <> */
 @import "tailwindcss";
 
 @theme {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
 }

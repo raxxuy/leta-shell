@@ -2,9 +2,10 @@
 @use "colors" as *;
 @use "utilities" as *;
 
+/* biome-ignore lint/correctness/noUnknownTypeSelector: GTK node, not HTML. */
 tooltip {
   padding: 0.5rem 1rem;
   margin: 5px 10px 15px;
-  background-color: color-mix(in oklch, var(--color-zinc-950) 95%, transparent);
+  background-color: color-mix(in oklch, var(--surface) 95%, transparent);
   border-radius: var(--radius-lg);
 }
