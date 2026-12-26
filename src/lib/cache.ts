@@ -6,7 +6,3 @@ export const cacheDir = (...segments: string[]): string => {
   ensureDir(path);
   return path;
 };
-
-export const initCache = (): void => {
-  cacheDir();
-};

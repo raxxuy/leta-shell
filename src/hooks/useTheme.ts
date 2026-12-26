@@ -1,9 +1,7 @@
-import { getContext } from "gnim";
-import { ThemeContext } from "@/providers/contexts";
+import ConfigService from "@/services/config";
 
 export const useTheme = () => {
-  const context = getContext(ThemeContext);
-  if (!context) throw new Error("useTheme must be used within a ThemeProvider");
+  const { spacing, pixelSize } = ConfigService.get_default();
 
-  return context;
+  return { spacing, pixelSize };
 };

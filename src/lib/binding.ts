@@ -1,80 +1,48 @@
-/** biome-ignore-all lint/suspicious/noExplicitAny: <> */
-
 import type GObject from "gi://GObject?version=2.0";
-import { type Accessor, bind, computed } from "gnim";
+import { mapValues } from "es-toolkit";
+import { type Accessor, bind } from "gnim";
 
-type PropKey<P> = Exclude<Extract<P, string>, "$signals">;
-
-type WithSpec<T> = {
-  [K in keyof T & string as PropKey<K>]?: NonNullable<T[K]> extends object
-    ? WithSpec<NonNullable<T[K]>> | true
-    : true;
+type Spec<T> = {
+  [K in Exclude<keyof T & string, "$signals">]?:
+    | true
+    | (NonNullable<T[K]> extends GObject.Object
+        ? Spec<NonNullable<T[K]>>
+        : never);
 };
 
-type WithResult<T, S> = {
+type Bindings<T, S, Missing = never> = {
   [K in keyof S & keyof T]: S[K] extends true
-    ? Accessor<T[K]>
-    : S[K] extends object
-      ? WithResult<NonNullable<T[K]>, S[K]>
-      : never;
+    ? Accessor<T[K] | Missing>
+    : Bindings<NonNullable<T[K]>, S[K], null>;
 };
 
-type Cache = WeakMap<object, Map<string, Accessor<unknown>>>;
+type Tree = { [key: string]: true | Tree };
 
-const segment = (cache: Cache, obj: object, key: string): Accessor<unknown> => {
-  let m = cache.get(obj);
-  if (!m) {
-    m = new Map();
-    cache.set(obj, m);
-  }
-  let b = m.get(key);
-  if (!b) {
-    b = bind(obj as any, key);
-    m.set(key, b);
-  }
-  return b;
-};
+const bindPath = bind as (
+  object: GObject.Object,
+  ...path: string[]
+) => Accessor<unknown>;
 
 const walk = (
-  cache: Cache,
-  getObject: () => GObject.Object | null,
-  spec: Record<string, unknown>,
-  root?: GObject.Object,
-): Record<string, unknown> => {
-  const result: Record<string, unknown> = {};
-
-  for (const key in spec) {
-    const value = spec[key];
-
-    if (value === true) {
-      result[key] = root
-        ? bind(root as any, key)
-        : computed(() => {
-            const obj = getObject();
-            return obj ? segment(cache, obj, key)() : null;
-          });
-    } else if (value && typeof value === "object") {
-      result[key] = walk(
-        cache,
-        () => {
-          const obj = getObject();
-          return obj
-            ? (segment(cache, obj, key)() as GObject.Object | null)
-            : null;
-        },
-        value as Record<string, unknown>,
-      );
-    }
-  }
-
-  return result;
-};
+  object: GObject.Object,
+  spec: Tree,
+  path: string[] = [],
+): object =>
+  mapValues(spec, (value, key) =>
+    value === true
+      ? bindPath(object, ...path, String(key))
+      : walk(object, value, [...path, String(key)]),
+  );
 
 export const createBindings = <
   T extends GObject.Object,
-  const S extends WithSpec<T>,
+  const S extends Spec<T>,
 >(
   object: T,
   spec: S,
-): WithResult<T, S> =>
-  walk(new WeakMap(), () => object, spec, object) as WithResult<T, S>;
+) => walk(object, spec as Tree) as Bindings<T, S>;
+
+export const bindFields = <T extends object>(source: Accessor<T>) =>
+  mapValues(source.peek(), (_, key) => source.as((value) => value[key])) as {
+    [K in keyof T]: Accessor<T[K]>;
+  };
