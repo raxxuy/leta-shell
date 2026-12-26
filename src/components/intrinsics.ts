@@ -1,0 +1,31 @@
+import Gtk from "gi://Gtk?version=4.0";
+import type { CCProps, FC, JSX } from "gnim";
+import { LayerWindow, Svg } from "gnim-kit";
+
+export const intrinsics = {
+  box: Gtk.Box,
+  button: Gtk.Button,
+  centerbox: Gtk.CenterBox,
+  label: Gtk.Label,
+  layerwindow: LayerWindow,
+  picture: Gtk.Picture,
+  svg: Svg,
+};
+
+type Intrinsics = typeof intrinsics;
+
+type PropsOf<T> = T extends new (
+  ...args: never[]
+) => infer Widget
+  ? CCProps<Widget> & JSX.IntrinsicClassAttributes<Widget>
+  : T extends FC<infer Props>
+    ? Props
+    : never;
+
+type IntrinsicProps = { [Tag in keyof Intrinsics]: PropsOf<Intrinsics[Tag]> };
+
+declare module "gnim" {
+  namespace JSX {
+    interface IntrinsicElements extends IntrinsicProps {}
+  }
+}

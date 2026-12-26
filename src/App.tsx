@@ -1,48 +1,38 @@
 import Gdk from "gi://Gdk?version=4.0";
-import type Gio from "gi://Gio?version=2.0";
+import Gio from "gi://Gio?version=2.0";
 import Gtk from "gi://Gtk?version=4.0";
-import { createState, For, type MaybeAccessor, render } from "gnim";
+import { createState, For, render } from "gnim";
 import { register } from "gnim/gobject";
-import { createDomain } from "gnim/intl";
 import { AppRenderer } from "./components/renderer";
-import { ApplicationFlags } from "./enums";
+import type { WindowProps } from "./components/types";
+import { APP_ID } from "./constants";
 import BarWindow from "./features/bar/BarWindow";
-import WallpaperWindow from "./features/wallpaper/WallpaperWindow";
-import { initCache } from "./lib/cache";
 import { handleRequest } from "./lib/requests";
-import { applyTheme } from "./lib/theme/apply";
-import { ThemeProvider } from "./providers/ConfigProvider";
+import { applyStyles } from "./lib/styles";
 import ConfigService from "./services/config";
 
 @register
 export class App extends Gtk.Application {
-  static gettext = createDomain("dev.raxxuy.leta-shell");
-
   constructor() {
     super({
-      applicationId: "dev.raxxuy.leta-shell",
-      flags: ApplicationFlags.HANDLES_COMMAND_LINE,
+      applicationId: APP_ID,
+      flags: Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
     });
   }
 
-  override vfunc_command_line(
-    this: App,
-    cmd: Gio.ApplicationCommandLine,
-  ): number {
+  override vfunc_command_line(cmd: Gio.ApplicationCommandLine): number {
     const [, ...args] = cmd.get_arguments();
 
     try {
       if (cmd.isRemote) handleRequest(this, args);
       else this.main();
-      return 0;
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      cmd.printerr_literal(`${message}\n`);
+      cmd.printerr_literal(`${error}\n`);
       cmd.set_exit_status(1);
-      return 1;
-    } finally {
-      cmd.done();
     }
+
+    cmd.done();
+    return cmd.get_exit_status();
   }
 
   protected main(this: App): void {
@@ -52,17 +42,15 @@ export class App extends Gtk.Application {
     const config = ConfigService.get_default();
     const [visible, setVisible] = createState(false);
 
-    initCache();
-
     const dispose = render(
       new AppRenderer(),
       () => <Windows application={this} display={display} visible={visible} />,
       this,
     );
 
-    applyTheme(this)
-      .then(() => setVisible(true))
-      .catch((error) => console.error("Failed to apply theme:", error));
+    applyStyles(this)
+      .catch((error) => console.error("Failed to apply styles:", error))
+      .finally(() => setVisible(true));
 
     this.connect("shutdown", () => {
       dispose();
@@ -72,30 +60,10 @@ export class App extends Gtk.Application {
 }
 
 const Windows = ({
-  application,
   display,
-  visible,
-}: {
-  application: Gtk.Application;
-  display: Gdk.Display;
-  visible: MaybeAccessor<boolean>;
-}) => (
-  <ThemeProvider>
-    <For each={display.get_monitors()}>
-      {(monitor: Gdk.Monitor) => {
-        const props = {
-          application,
-          monitor,
-          visible,
-        };
-
-        return (
-          <>
-            <BarWindow {...props} />
-            <WallpaperWindow {...props} />
-          </>
-        );
-      }}
-    </For>
-  </ThemeProvider>
+  ...props
+}: Omit<WindowProps, "monitor"> & { display: Gdk.Display }) => (
+  <For each={display.get_monitors()}>
+    {(monitor: Gdk.Monitor) => <BarWindow {...props} monitor={monitor} />}
+  </For>
 );

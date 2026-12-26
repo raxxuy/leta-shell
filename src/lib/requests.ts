@@ -13,16 +13,13 @@ export const handleRequest = (
   toggle(application, name);
 };
 
-export const toggle = (application: Gtk.Application, name: string): void => {
+const toggle = (application: Gtk.Application, name: string): void => {
   const windows = application
     .get_windows()
-    .filter((window) => window.get_name() === name);
+    .filter((window) => window.name === name);
 
-  if (windows.length === 0) {
-    throw new Error(`No window named "${name}"`);
-  }
+  if (!windows.length) throw new Error(`No window named "${name}"`);
 
-  for (const window of windows) {
-    window.set_visible(!window.get_visible());
-  }
+  const visible = windows.some((window) => window.visible);
+  for (const window of windows) window.visible = !visible;
 };
