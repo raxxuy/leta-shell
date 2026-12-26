@@ -1,13 +1,12 @@
 import { computed } from "gnim";
-import { Cursors } from "@/constants";
+import { POINTER } from "@/constants";
 import { Align } from "@/enums";
 import { useHyprland } from "@/hooks/useHyprland";
-import { focusWorkspace } from "@/lib/hyprland/dispatch";
 
 const stateClasses = {
-  focused: "min-w-8 bg-zinc-400",
-  occupied: "min-w-2 bg-zinc-400/60",
-  empty: "min-w-2 bg-zinc-400/25",
+  focused: "min-w-8 bg-muted",
+  occupied: "min-w-2 bg-muted/60",
+  empty: "min-w-2 bg-muted/25",
 } as const;
 
 interface WorkspaceButtonProps {
@@ -15,12 +14,12 @@ interface WorkspaceButtonProps {
 }
 
 export default function WorkspaceButton({ id }: WorkspaceButtonProps) {
-  const { focusedWorkspace, clients } = useHyprland();
+  const { focusedWorkspace, workspaces, focusWorkspace } = useHyprland();
 
   const state = computed(() => {
     if (focusedWorkspace()?.id === id) return "focused";
 
-    if (clients().some((client) => client.workspace?.id === id)) {
+    if (workspaces().some((workspace) => workspace.id === id)) {
       return "occupied";
     }
 
@@ -34,7 +33,7 @@ export default function WorkspaceButton({ id }: WorkspaceButtonProps) {
 
   return (
     <button
-      cursor={Cursors.POINTER}
+      cursor={POINTER}
       focusable={false}
       onClicked={() => focusWorkspace(id)}
       valign={Align.CENTER}
