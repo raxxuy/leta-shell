@@ -10,12 +10,20 @@ export const fileExists = (path: string): boolean =>
 export const ensureDir = (path: string): void =>
   void GLib.mkdir_with_parents(path, 0o755);
 
-export const modifiedTime = (path: string): number | null =>
-  fileExists(path)
-    ? Gio.File.new_for_path(path)
-        .query_info("time::modified", Gio.FileQueryInfoFlags.NONE, null)
-        .get_attribute_uint64("time::modified")
-    : null;
+const queryInfo = (path: string, attribute: string): Gio.FileInfo =>
+  Gio.File.new_for_path(path).query_info(
+    attribute,
+    Gio.FileQueryInfoFlags.NONE,
+    null,
+  );
+
+export const modifiedTime = (path: string): number =>
+  queryInfo(path, "time::modified").get_attribute_uint64("time::modified");
+
+export const isImage = (path: string): boolean =>
+  !!queryInfo(path, "standard::content-type")
+    .get_content_type()
+    ?.startsWith("image/");
 
 export const moveFile = (source: string, destination: string): boolean =>
   Gio.File.new_for_path(source).move(

@@ -7,6 +7,7 @@ import { AppRenderer } from "./components/renderer";
 import type { WindowProps } from "./components/types";
 import { APP_ID } from "./constants";
 import BarWindow from "./features/bar/BarWindow";
+import WallpaperWindow from "./features/wallpaper/WallpaperWindow";
 import { handleRequest } from "./lib/requests";
 import { applyStyles } from "./lib/styles";
 import ConfigService from "./services/config";
@@ -21,10 +22,8 @@ export class App extends Gtk.Application {
   }
 
   override vfunc_command_line(cmd: Gio.ApplicationCommandLine): number {
-    const [, ...args] = cmd.get_arguments();
-
     try {
-      if (cmd.isRemote) handleRequest(this, args);
+      if (cmd.isRemote) handleRequest(this, cmd);
       else this.main();
     } catch (error) {
       cmd.printerr_literal(`${error}\n`);
@@ -64,6 +63,11 @@ const Windows = ({
   ...props
 }: Omit<WindowProps, "monitor"> & { display: Gdk.Display }) => (
   <For each={display.get_monitors()}>
-    {(monitor: Gdk.Monitor) => <BarWindow {...props} monitor={monitor} />}
+    {(monitor: Gdk.Monitor) => (
+      <>
+        <BarWindow {...props} monitor={monitor} />
+        <WallpaperWindow {...props} monitor={monitor} />
+      </>
+    )}
   </For>
 );

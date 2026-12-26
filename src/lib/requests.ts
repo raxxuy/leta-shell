@@ -1,19 +1,15 @@
+import type Gio from "gi://Gio?version=2.0";
+import GLib from "gi://GLib?version=2.0";
 import type Gtk from "gi://Gtk?version=4.0";
+import WallpaperService from "@/services/wallpaper";
 
-export const handleRequest = (
+type Command = (
+  target: string,
   application: Gtk.Application,
-  args: string[],
-): void => {
-  const [command, name] = args;
+  cwd: string | null,
+) => void;
 
-  if (command !== "toggle" || !name || args.length !== 2) {
-    throw new Error("Usage: toggle <window-name>");
-  }
-
-  toggle(application, name);
-};
-
-const toggle = (application: Gtk.Application, name: string): void => {
+const toggle: Command = (name, application) => {
   const windows = application
     .get_windows()
     .filter((window) => window.name === name);
@@ -22,4 +18,23 @@ const toggle = (application: Gtk.Application, name: string): void => {
 
   const visible = windows.some((window) => window.visible);
   for (const window of windows) window.visible = !visible;
+};
+
+const wallpaper: Command = (path, _, cwd) =>
+  WallpaperService.get_default().select(GLib.canonicalize_filename(path, cwd));
+
+const commands = new Map(Object.entries({ toggle, wallpaper }));
+
+export const handleRequest = (
+  application: Gtk.Application,
+  cmd: Gio.ApplicationCommandLine,
+): void => {
+  const [, name = "", target, ...rest] = cmd.get_arguments();
+  const command = commands.get(name);
+
+  if (!command || !target || rest.length) {
+    throw new Error("Usage: toggle <window-name> | wallpaper <path>");
+  }
+
+  command(target, application, cmd.get_cwd());
 };
