@@ -6,12 +6,14 @@ interface IconProps {
   class?: string;
   name: IconName;
   size?: keyof PixelSize;
+  weight?: number;
 }
 
 export default function Icon({
   name,
   size = "md",
   class: className,
+  weight,
 }: IconProps) {
   const { pixelSize } = useTheme();
 
@@ -20,6 +22,7 @@ export default function Icon({
       class={className}
       pixelSize={pixelSize[size]}
       source={{ markup: icons[name] }}
+      weight={weight}
     />
   );
 }

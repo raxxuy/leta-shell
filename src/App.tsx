@@ -7,6 +7,7 @@ import { AppRenderer } from "./components/renderer";
 import type { WindowProps } from "./components/types";
 import { APP_ID } from "./constants";
 import BarWindow from "./features/bar/BarWindow";
+import PickerWindow from "./features/wallpaper/picker/PickerWindow";
 import WallpaperWindow from "./features/wallpaper/WallpaperWindow";
 import { handleRequest } from "./lib/requests";
 import { applyStyles } from "./lib/styles";
@@ -24,9 +25,9 @@ export class App extends Gtk.Application {
   override vfunc_command_line(cmd: Gio.ApplicationCommandLine): number {
     try {
       if (cmd.isRemote) handleRequest(this, cmd);
-      else if (cmd.get_arguments().length > 1)
+      else if (cmd.get_arguments().length > 1) {
         throw new Error("leta-shell is not running");
-      else this.main();
+      } else this.main();
     } catch (error) {
       cmd.printerr_literal(`${error}\n`);
       cmd.set_exit_status(1);
@@ -64,12 +65,15 @@ const Windows = ({
   display,
   ...props
 }: Omit<WindowProps, "monitor"> & { display: Gdk.Display }) => (
-  <For each={display.get_monitors()}>
-    {(monitor: Gdk.Monitor) => (
-      <>
-        <BarWindow {...props} monitor={monitor} />
-        <WallpaperWindow {...props} monitor={monitor} />
-      </>
-    )}
-  </For>
+  <>
+    <PickerWindow application={props.application} />
+    <For each={display.get_monitors()}>
+      {(monitor: Gdk.Monitor) => (
+        <>
+          <BarWindow {...props} monitor={monitor} />
+          <WallpaperWindow {...props} monitor={monitor} />
+        </>
+      )}
+    </For>
+  </>
 );

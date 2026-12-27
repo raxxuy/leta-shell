@@ -6,8 +6,13 @@ export const intrinsics = {
   box: Gtk.Box,
   button: Gtk.Button,
   centerbox: Gtk.CenterBox,
+  eventcontrollerfocus: Gtk.EventControllerFocus,
+  eventcontrollerkey: Gtk.EventControllerKey,
+  eventcontrollermotion: Gtk.EventControllerMotion,
+  eventcontrollerscroll: Gtk.EventControllerScroll,
   label: Gtk.Label,
   layerwindow: LayerWindow,
+  overlay: Gtk.Overlay,
   picture: Gtk.Picture,
   svg: Svg,
 };
