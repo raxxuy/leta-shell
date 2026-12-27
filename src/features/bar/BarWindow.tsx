@@ -1,9 +1,13 @@
 import type { WindowProps } from "@/components/types";
 import { Align } from "@/enums";
+import { useTheme } from "@/hooks/useTheme";
 import Clock from "./modules/Clock";
+import Picker from "./modules/Picker";
 import Workspaces from "./modules/Workspaces";
 
 export default function BarWindow(props: WindowProps) {
+  const { spacing } = useTheme();
+
   return (
     <layerwindow
       {...props}
@@ -12,11 +16,12 @@ export default function BarWindow(props: WindowProps) {
       name="bar"
       namespace="leta-shell"
     >
-      <centerbox class="border-b-secondary/15 bg-surface/85 min-h-8 border-b px-4">
-        <box halign={Align.START} slot="start" valign={Align.CENTER}>
+      <centerbox class="bg-surface min-h-8 px-4">
+        <box slot="start">
           <Workspaces />
         </box>
-        <box halign={Align.END} slot="end" valign={Align.CENTER}>
+        <box slot="end" spacing={spacing.md} valign={Align.CENTER}>
+          <Picker application={props.application} />
           <Clock />
         </box>
       </centerbox>

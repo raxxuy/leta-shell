@@ -4,7 +4,7 @@ import { Align } from "@/enums";
 import { useHyprland } from "@/hooks/useHyprland";
 
 const stateClasses = {
-  focused: "min-w-8 bg-muted",
+  focused: "min-w-8 bg-foreground",
   occupied: "min-w-2 bg-muted/60",
   empty: "min-w-2 bg-muted/25",
 } as const;
@@ -26,11 +26,6 @@ export default function WorkspaceButton({ id }: WorkspaceButtonProps) {
     return "empty";
   });
 
-  const workspaceClass = state.as(
-    (s) =>
-      `min-h-2 rounded-full transition-[min-width,background-color] ${stateClasses[s]}`,
-  );
-
   return (
     <button
       cursor={POINTER}
@@ -38,7 +33,12 @@ export default function WorkspaceButton({ id }: WorkspaceButtonProps) {
       onClicked={() => focusWorkspace(id)}
       valign={Align.CENTER}
     >
-      <box class={workspaceClass} />
+      <box
+        class={state.as(
+          (s) =>
+            `min-h-2 rounded-full transition-[min-width,background-color] ${stateClasses[s]}`,
+        )}
+      />
     </button>
   );
 }

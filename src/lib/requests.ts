@@ -9,7 +9,7 @@ type Command = (
   cwd: string | null,
 ) => void;
 
-const toggle: Command = (name, application) => {
+export const toggle = (name: string, application: Gtk.Application): void => {
   const windows = application
     .get_windows()
     .filter((window) => window.name === name);
