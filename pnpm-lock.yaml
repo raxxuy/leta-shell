@@ -24,8 +24,8 @@ importers:
         specifier: github:raxxuy/gnim-kit
         version: https://codeload.github.com/raxxuy/gnim-kit/tar.gz/58f84578608cedce8ee04f0ec0a0a9d17d0b5c73(@gnim-js/gtk4@2.1.2(gnim@2.2.2))(gnim@2.2.2)
       tailwind2gtk:
-        specifier: github:raxxuy/tailwind2gtk#develop
-        version: https://codeload.github.com/raxxuy/tailwind2gtk/tar.gz/867980e531b341f7cf90710e7741732573d19c4c
+        specifier: github:raxxuy/tailwind2gtk#dist
+        version: https://codeload.github.com/raxxuy/tailwind2gtk/tar.gz/7180eeb9574e1003110e99d75c0797e090e0e2cd
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -167,8 +167,8 @@ packages:
   intl-messageformat@11.2.15:
     resolution: {integrity: sha512-W4VNytsXyWgW5lvVchmsb9xgA5rSKqoflu3/IQ9UCtB0z4R+Bx9MoEkwFT/+30RCl/KzUoH0QGGe9lppF5SuvQ==}
 
-  tailwind2gtk@https://codeload.github.com/raxxuy/tailwind2gtk/tar.gz/867980e531b341f7cf90710e7741732573d19c4c:
-    resolution: {gitHosted: true, integrity: sha512-9IbvqJeo7e7Sv/KQkXH5eirKJclddU5Ahb/NzTrbv+f5f377Vt3UWLVNlh3HHTdLEBaf6/yM28kpGg2WqNDv9Q==, tarball: https://codeload.github.com/raxxuy/tailwind2gtk/tar.gz/867980e531b341f7cf90710e7741732573d19c4c}
+  tailwind2gtk@https://codeload.github.com/raxxuy/tailwind2gtk/tar.gz/7180eeb9574e1003110e99d75c0797e090e0e2cd:
+    resolution: {gitHosted: true, integrity: sha512-GKo1AMjY18fyxm48t46043TKdyK2LfvIN+qg6RKqHXWyDwQccMcVmGo/agYplRCSUXTFjjozxdk4ByV3Jk5EHg==, tarball: https://codeload.github.com/raxxuy/tailwind2gtk/tar.gz/7180eeb9574e1003110e99d75c0797e090e0e2cd}
     version: 0.4.10
 
   typescript@5.9.3:
@@ -274,7 +274,7 @@ snapshots:
       '@formatjs/fast-memoize': 3.1.7
       '@formatjs/icu-messageformat-parser': 3.5.18
 
-  tailwind2gtk@https://codeload.github.com/raxxuy/tailwind2gtk/tar.gz/867980e531b341f7cf90710e7741732573d19c4c: {}
+  tailwind2gtk@https://codeload.github.com/raxxuy/tailwind2gtk/tar.gz/7180eeb9574e1003110e99d75c0797e090e0e2cd: {}
 
   typescript@5.9.3: {}
 

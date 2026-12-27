@@ -8,7 +8,7 @@
     "es-toolkit": "^1.54.0",
     "gnim": "^2.2.2",
     "gnim-kit": "github:raxxuy/gnim-kit",
-    "tailwind2gtk": "github:raxxuy/tailwind2gtk#develop",
+    "tailwind2gtk": "github:raxxuy/tailwind2gtk#dist",
     "zod": "^4.6.7"
   },
   "scripts": {
