@@ -35,7 +35,7 @@ export default function MediaWindow({
       <overlay>
         <button actionName="window.close" focusable={false} />
         <box
-          class="bg-surface/90 border-foreground/10 mx-2 mt-2 min-w-80 rounded-[20px] border p-4 backdrop-blur-lg"
+          class="glass mx-2 mt-2 min-w-80 rounded-[20px] border p-4"
           halign={Align.END}
           onMap={onPanelMap}
           orientation={Orientation.VERTICAL}

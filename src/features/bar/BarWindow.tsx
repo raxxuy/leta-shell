@@ -17,7 +17,7 @@ export default function BarWindow(props: WindowProps) {
       name="bar"
       namespace="leta-shell"
     >
-      <centerbox class="bg-surface min-h-8 px-4">
+      <centerbox class="glass min-h-8 border-b px-4">
         <box slot="start">
           <Workspaces />
         </box>

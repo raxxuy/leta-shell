@@ -12,6 +12,10 @@
   --ease-picker: cubic-bezier(0.22, 1, 0.3, 1);
 }
 
+.glass {
+  @apply bg-surface/90 border-foreground/15 backdrop-blur-xl;
+}
+
 .icon-button {
   @apply text-foreground bg-foreground/5 hover:bg-foreground/10 focus-visible:bg-foreground/10 active:bg-foreground/20 disabled:opacity-40 min-h-8 min-w-8 rounded-full transition-colors;
 }

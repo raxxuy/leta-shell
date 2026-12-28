@@ -60,7 +60,7 @@ export default function PickerWindow({
     >
       <CloseOnEscape />
       <box
-        class="bg-surface/90 border-foreground/10 rounded-[20px] border px-4 backdrop-blur-lg"
+        class="glass rounded-[20px] border px-4"
         orientation={Orientation.VERTICAL}
       >
         <centerbox class="min-h-14">
