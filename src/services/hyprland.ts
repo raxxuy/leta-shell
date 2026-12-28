@@ -11,4 +11,14 @@ export default class HyprlandService extends BaseService {
   focusWorkspace(id: number): void {
     this.internal.dispatch(`hl.dsp.focus({ workspace = ${id} })`, "");
   }
+
+  focusApp(name: string): void {
+    const app = name.replace(/[^\w.-]/g, "");
+    if (!app) return;
+
+    this.internal.dispatch(
+      `hl.dsp.focus({ window = "class:(?i)^${app}.*" })`,
+      "",
+    );
+  }
 }

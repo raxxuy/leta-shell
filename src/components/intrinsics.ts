@@ -14,6 +14,7 @@ export const intrinsics = {
   layerwindow: LayerWindow,
   overlay: Gtk.Overlay,
   picture: Gtk.Picture,
+  scale: Gtk.Scale,
   svg: Svg,
 };
 

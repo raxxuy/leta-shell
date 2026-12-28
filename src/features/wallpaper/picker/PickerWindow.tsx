@@ -1,7 +1,8 @@
-import Gdk from "gi://Gdk?version=4.0";
 import { sample } from "es-toolkit";
 import { computed, createState, For } from "gnim";
+import CloseOnEscape from "@/components/CloseOnEscape";
 import Icon from "@/components/Icon";
+import IconButton from "@/components/IconButton";
 import type { WindowProps } from "@/components/types";
 import { POINTER } from "@/constants";
 import {
@@ -15,7 +16,6 @@ import { useWallpaper } from "@/hooks/useWallpaper";
 import { VISIBLE_COUNT } from "./constants";
 import { createSlidingWindow } from "./createSlidingWindow";
 import EmptyState from "./EmptyState";
-import IconButton from "./IconButton";
 import Thumbnail from "./Thumbnail";
 
 export default function PickerWindow({
@@ -58,13 +58,7 @@ export default function PickerWindow({
       namespace="leta-shell"
       onShow={showCurrent}
     >
-      <eventcontrollerkey
-        onKeyPressed={({ widget }, key) => {
-          if (key !== Gdk.KEY_Escape) return false;
-          widget?.set_visible(false);
-          return true;
-        }}
-      />
+      <CloseOnEscape />
       <box
         class="bg-surface/90 border-foreground/10 rounded-[20px] border px-4 backdrop-blur-lg"
         orientation={Orientation.VERTICAL}
@@ -117,7 +111,7 @@ export default function PickerWindow({
         </box>
         <centerbox class="min-h-14">
           <button
-            class="picker-button px-3"
+            class="icon-button px-3"
             cursor={POINTER}
             onClicked={shuffle}
             slot="start"

@@ -1,3 +1,4 @@
+/* biome-ignore-all lint/correctness/noUnknownTypeSelector: GTK nodes, not HTML. */
 @import "tailwindcss";
 
 @theme {
@@ -11,6 +12,42 @@
   --ease-picker: cubic-bezier(0.22, 1, 0.3, 1);
 }
 
-.picker-button {
+.icon-button {
   @apply text-foreground bg-foreground/5 hover:bg-foreground/10 focus-visible:bg-foreground/10 active:bg-foreground/20 disabled:opacity-40 min-h-8 min-w-8 rounded-full transition-colors;
+}
+
+tooltip {
+  @apply bg-surface/95 mx-2.5 mt-1.25 mb-3.75 rounded-lg px-4 py-2;
+}
+
+scale {
+  @apply py-1;
+
+  trough,
+  highlight {
+    @apply min-h-1 rounded-xs;
+  }
+
+  trough {
+    @apply bg-foreground/20;
+  }
+
+  highlight,
+  slider {
+    @apply bg-foreground;
+  }
+
+  slider {
+    @apply -m-1 min-h-3 min-w-3 rounded-full opacity-0 transition-opacity;
+  }
+
+  &:hover slider,
+  &:focus-visible slider,
+  &:active slider {
+    @apply opacity-100;
+  }
+
+  &:disabled slider {
+    @apply opacity-0;
+  }
 }

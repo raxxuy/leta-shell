@@ -75,9 +75,11 @@
             buildInputs = [
               pkgs.gjs
               pkgs.glib
+              pkgs.glib-networking
               pkgs.gtk4
               pkgs.gtk4-layer-shell
               astal-hyprland
+              astal.packages.${system}.mpris
             ]
             ++ runtimeTools;
 
@@ -95,6 +97,9 @@
         system: pkgs: {
           default = pkgs.mkShell {
             inputsFrom = [ self.packages.${system}.default ];
+            shellHook = ''
+              export GIO_EXTRA_MODULES="${pkgs.glib-networking}/lib/gio/modules:$GIO_EXTRA_MODULES"
+            '';
           };
         }
       );

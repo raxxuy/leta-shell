@@ -9,6 +9,7 @@ export const useHyprland = () => {
       focusedWorkspace: true,
       workspaces: true,
     }),
+    focusApp: (name: string) => service.focusApp(name),
     focusWorkspace: (id: number) => service.focusWorkspace(id),
   };
 };
