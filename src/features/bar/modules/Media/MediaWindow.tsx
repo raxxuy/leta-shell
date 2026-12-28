@@ -1,3 +1,4 @@
+import type Gtk from "gi://Gtk?version=4.0";
 import { computed, For, With } from "gnim";
 import CloseOnEscape from "@/components/CloseOnEscape";
 import type { WindowProps } from "@/components/types";
@@ -7,7 +8,14 @@ import { useTheme } from "@/hooks/useTheme";
 import NowPlaying from "./NowPlaying";
 import PlayerRow from "./PlayerRow";
 
-export default function MediaWindow(props: Omit<WindowProps, "visible">) {
+interface MediaWindowProps extends Omit<WindowProps, "visible"> {
+  onPanelMap: (panel: Gtk.Widget) => void;
+}
+
+export default function MediaWindow({
+  onPanelMap,
+  ...props
+}: MediaWindowProps) {
   const { players } = useMedia();
   const { spacing } = useTheme();
 
@@ -27,8 +35,9 @@ export default function MediaWindow(props: Omit<WindowProps, "visible">) {
       <overlay>
         <button actionName="window.close" focusable={false} />
         <box
-          class="bg-surface/90 border-foreground/10 mt-2 mr-2 min-w-80 rounded-[20px] border p-3 backdrop-blur-lg"
+          class="bg-surface/90 border-foreground/10 mx-2 mt-2 min-w-80 rounded-[20px] border p-3 backdrop-blur-lg"
           halign={Align.END}
+          onMap={onPanelMap}
           orientation={Orientation.VERTICAL}
           slot="overlay"
           spacing={spacing.sm}

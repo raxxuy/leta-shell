@@ -5,7 +5,7 @@ import { POINTER } from "@/constants";
 interface BarButtonProps
   extends Pick<
     JSX.IntrinsicElements["button"],
-    "actionName" | "onClicked" | "tooltipText" | "visible"
+    "actionName" | "onClicked" | "ref" | "tooltipText" | "visible"
   > {
   icon: IconProps["name"];
 }
