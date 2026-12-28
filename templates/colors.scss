@@ -1,0 +1,9 @@
+:root {
+  --surface: {{background}};
+  --surface-raised: {{surface}};
+  --foreground: {{foreground}};
+  --muted: color-mix(in srgb, {{foreground}} 60%, transparent);
+  --primary: {{primary}};
+  --secondary: {{secondary}};
+  --accent: {{accent}};
+}

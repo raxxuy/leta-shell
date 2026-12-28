@@ -45,6 +45,7 @@ custom_target(
 
 # Runtime assets used by the theme compiler.
 install_subdir('scss', install_dir: pkgdatadir)
+install_subdir('templates', install_dir: pkgdatadir)
 if import('fs').exists('tailwind.extend.css')
   install_data('tailwind.extend.css', install_dir: pkgdatadir)
 endif

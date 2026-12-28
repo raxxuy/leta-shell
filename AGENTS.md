@@ -59,7 +59,8 @@ writing any code. Heed deprecation notices.
   never raw numbers.
 - Use semantic colors only (`surface`, `surface-raised`, `foreground`, `muted`,
   `primary`, `secondary`, `accent`), never raw palette colors like `zinc-300`.
-  Define new ones in both `scss/defaults/colors.scss` and `tailwind.extend.css`.
+  Define new ones in `scss/defaults/colors.scss`, `templates/colors.scss` and
+  `tailwind.extend.css`.
 - Interactive widgets need hover, focus and active styles.
 - Icons are Lucide SVGs in `src/lib/icons.ts`, rendered with `<Icon name>`. Never
   use text characters as icons.

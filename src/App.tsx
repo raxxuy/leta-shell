@@ -1,7 +1,7 @@
 import Gdk from "gi://Gdk?version=4.0";
 import Gio from "gi://Gio?version=2.0";
 import Gtk from "gi://Gtk?version=4.0";
-import { createState, For, render } from "gnim";
+import { createState, For, render, subscribe } from "gnim";
 import { register } from "gnim/gobject";
 import { AppRenderer } from "./components/renderer";
 import type { WindowProps } from "./components/types";
@@ -11,7 +11,9 @@ import PickerWindow from "./features/wallpaper/picker/PickerWindow";
 import WallpaperWindow from "./features/wallpaper/WallpaperWindow";
 import { handleRequest } from "./lib/requests";
 import { applyStyles } from "./lib/styles";
+import { applyPalette } from "./lib/styles/palette";
 import ConfigService from "./services/config";
+import WallpaperService from "./services/wallpaper";
 
 @register
 export class App extends Gtk.Application {
@@ -42,6 +44,7 @@ export class App extends Gtk.Application {
     if (!display) throw new Error("No display available");
 
     const config = ConfigService.get_default();
+    const { path } = WallpaperService.get_default();
     const [visible, setVisible] = createState(false);
 
     const dispose = render(
@@ -50,11 +53,14 @@ export class App extends Gtk.Application {
       this,
     );
 
-    applyStyles(this)
+    const unsubscribe = subscribe(path, () => applyPalette(path.peek()));
+
+    applyStyles(this, path.peek())
       .catch((error) => console.error("Failed to apply styles:", error))
       .finally(() => setVisible(true));
 
     this.connect("shutdown", () => {
+      unsubscribe();
       dispose();
       config.dispose();
     });
