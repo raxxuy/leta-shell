@@ -1,4 +1,4 @@
-import type { JSX } from "gnim";
+import { type JSX, type MaybeAccessor, prop } from "gnim";
 import Icon, { type IconProps } from "@/components/Icon";
 import { POINTER } from "@/constants";
 import { Align } from "@/enums";
@@ -19,7 +19,7 @@ export interface IconButtonProps
     | "visible"
   > {
   icon: IconProps["name"];
-  size?: keyof typeof sizeClasses;
+  size?: MaybeAccessor<keyof typeof sizeClasses>;
 }
 
 export default function IconButton({
@@ -29,7 +29,7 @@ export default function IconButton({
 }: IconButtonProps) {
   return (
     <button
-      class={`icon-button ${sizeClasses[size]}`}
+      class={prop(size).as((key) => `icon-button ${sizeClasses[key]}`)}
       cursor={POINTER}
       valign={Align.CENTER}
       {...props}

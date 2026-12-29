@@ -1,13 +1,13 @@
-import { type MaybeAccessor, prop } from "gnim";
+import { computed, type MaybeAccessor, prop } from "gnim";
 import type { PixelSize } from "@/config/schemas";
 import { useTheme } from "@/hooks/useTheme";
 import { type IconName, icons } from "@/lib/icons";
 
 export interface IconProps {
-  class?: string;
+  class?: MaybeAccessor<string>;
   name: MaybeAccessor<IconName>;
-  size?: keyof PixelSize;
-  weight?: number;
+  size?: MaybeAccessor<keyof PixelSize>;
+  weight?: MaybeAccessor<number>;
 }
 
 export default function Icon({
@@ -18,10 +18,13 @@ export default function Icon({
 }: IconProps) {
   const { pixelSize } = useTheme();
 
+  const $size = prop(size);
+  const pixels = computed(() => pixelSize[$size()]());
+
   return (
     <svg
       class={className}
-      pixelSize={pixelSize[size]}
+      pixelSize={pixels}
       source={prop(name).as((icon) => ({ markup: icons[icon] }))}
       weight={weight}
     />
