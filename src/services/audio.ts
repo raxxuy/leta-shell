@@ -5,8 +5,12 @@ import { BaseService } from "./base";
 
 @register
 export default class AudioService extends BaseService {
+  get audio(): AstalWp.Audio {
+    return AstalWp.get_default().audio;
+  }
+
   get speaker(): AstalWp.Endpoint {
-    return AstalWp.get_default().defaultSpeaker;
+    return this.audio.defaultSpeaker;
   }
 
   setVolume(volume: number): void {

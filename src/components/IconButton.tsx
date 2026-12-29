@@ -11,7 +11,12 @@ const sizeClasses = {
 export interface IconButtonProps
   extends Pick<
     JSX.IntrinsicElements["button"],
-    "actionName" | "onClicked" | "sensitive" | "slot" | "tooltipText"
+    | "actionName"
+    | "onClicked"
+    | "sensitive"
+    | "slot"
+    | "tooltipText"
+    | "visible"
   > {
   icon: IconProps["name"];
   size?: keyof typeof sizeClasses;

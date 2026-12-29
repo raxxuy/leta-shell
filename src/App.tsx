@@ -45,6 +45,7 @@ export class App extends Gtk.Application {
 
     const config = ConfigService.get_default();
     const { path } = WallpaperService.get_default();
+
     const [visible, setVisible] = createState(false);
 
     const dispose = render(
