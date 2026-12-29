@@ -17,6 +17,12 @@ export const toggle = (name: string, application: Gtk.Application): void => {
   if (!windows.length) throw new Error(`No window named "${name}"`);
 
   const visible = windows.some((window) => window.visible);
+
+  application
+    .get_windows()
+    .filter(({ hideOnClose }) => hideOnClose)
+    .forEach((window) => void window.hide());
+
   for (const window of windows) window.visible = !visible;
 };
 

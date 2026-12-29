@@ -80,6 +80,7 @@
               pkgs.gtk4-layer-shell
               astal-hyprland
               astal.packages.${system}.mpris
+              astal.packages.${system}.wireplumber
             ]
             ++ runtimeTools;
 

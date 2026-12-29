@@ -2,7 +2,7 @@ import type { JSX } from "gnim";
 import Icon, { type IconProps } from "@/components/Icon";
 import { POINTER } from "@/constants";
 
-interface BarButtonProps
+export interface BarButtonProps
   extends Pick<
     JSX.IntrinsicElements["button"],
     "actionName" | "onClicked" | "ref" | "tooltipText" | "visible"

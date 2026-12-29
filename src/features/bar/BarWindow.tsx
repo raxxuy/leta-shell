@@ -2,6 +2,7 @@ import type { WindowProps } from "@/components/types";
 import { Align } from "@/enums";
 import { useTheme } from "@/hooks/useTheme";
 import Clock from "./modules/Clock";
+import ControlCenter from "./modules/ControlCenter";
 import Media from "./modules/Media";
 import Picker from "./modules/Picker";
 import Workspaces from "./modules/Workspaces";
@@ -24,6 +25,10 @@ export default function BarWindow(props: WindowProps) {
         <box slot="end" spacing={spacing.md} valign={Align.CENTER}>
           <Media application={props.application} monitor={props.monitor} />
           <Picker application={props.application} />
+          <ControlCenter
+            application={props.application}
+            monitor={props.monitor}
+          />
           <Clock />
         </box>
       </centerbox>
