@@ -1,29 +1,35 @@
-import { computed } from "gnim";
+import { type Accessor, computed } from "gnim";
 import { POINTER } from "@/constants";
 import { Align } from "@/enums";
 import { useHyprland } from "@/hooks/useHyprland";
-
-const stateClasses = {
-  focused: "min-w-8 bg-foreground",
-  occupied: "min-w-2 bg-muted/60",
-  empty: "min-w-2 bg-muted/25",
-} as const;
+import { useTheme } from "@/hooks/useTheme";
+import { EMPTY_OPACITY, OCCUPIED_OPACITY } from "./constants";
 
 interface WorkspaceButtonProps {
   id: number;
+  position: Accessor<number>;
 }
 
-export default function WorkspaceButton({ id }: WorkspaceButtonProps) {
-  const { focusedWorkspace, workspaces, focusWorkspace } = useHyprland();
+export default function WorkspaceButton({
+  id,
+  position,
+}: WorkspaceButtonProps) {
+  const { workspaces, focusWorkspace } = useHyprland();
+  const { pixelSize } = useTheme();
 
-  const state = computed(() => {
-    if (focusedWorkspace()?.id === id) return "focused";
+  const focus = computed(() => Math.max(0, 1 - Math.abs(id - position())));
 
-    if (workspaces().some((workspace) => workspace.id === id)) {
-      return "occupied";
-    }
+  const occupied = computed(() =>
+    workspaces().some((workspace) => workspace.id === id),
+  );
 
-    return "empty";
+  const opacity = computed(() =>
+    Math.max(focus(), occupied() ? OCCUPIED_OPACITY : EMPTY_OPACITY),
+  );
+
+  const width = computed(() => {
+    const dot = pixelSize.xs();
+    return Math.round(dot + (pixelSize["3xl"]() - dot) * focus());
   });
 
   return (
@@ -34,10 +40,9 @@ export default function WorkspaceButton({ id }: WorkspaceButtonProps) {
       valign={Align.CENTER}
     >
       <box
-        class={state.as(
-          (s) =>
-            `min-h-2 rounded-full transition-[min-width,background-color] ${stateClasses[s]}`,
-        )}
+        class="bg-foreground min-h-2 rounded-full"
+        opacity={opacity}
+        widthRequest={width}
       />
     </button>
   );
