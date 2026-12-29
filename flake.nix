@@ -35,12 +35,11 @@
 
           astal-hyprland = astal.packages.${system}.hyprland.overrideAttrs (old: {
             postPatch = (old.postPatch or "") + ''
-              # Hyprland >= 0.5x omits "id" from an empty specialWorkspace object.
-              # Patch only the expression so upstream formatting changes don't break it.
-              substituteInPlace src/monitor.vala \
-                --replace-fail \
-                  '(int)obj.get_object_member("specialWorkspace").get_int_member("id")' \
-                  '(int)obj.get_object_member("specialWorkspace").get_int_member_with_default("id", 0)'
+              # Hyprland >= 0.5x omits "id" from special workspaces.
+              substituteInPlace src/{client,hyprland,monitor,workspace}.vala \
+                --replace-fail 'get_int_member("id")' 'get_int_member_with_default("id", 0)'
+              substituteInPlace src/hyprland.vala \
+                --replace-fail 'get_member("id").get_int()' 'get_int_member_with_default("id", 0)'
             '';
           });
 
