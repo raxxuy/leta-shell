@@ -5,18 +5,22 @@ import { POINTER } from "@/constants";
 import { Align, ContentFit, Overflow } from "@/enums";
 import { resizeImage } from "@/features/wallpaper/resizeImage";
 import { useWallpaper } from "@/hooks/useWallpaper";
-import { THUMBNAIL_SIZE } from "./constants";
+import { createEased } from "@/lib/createEased";
+import {
+  COLLAPSED_WIDTH,
+  EASE_TIME,
+  EXPANDED_WIDTH,
+  THUMBNAIL_SIZE,
+} from "./constants";
 
 const resizeThumbnail = limitAsync(resizeImage, 4);
 
 const stateClasses = {
   expanded: {
-    tile: "min-w-116",
     image: "scale-100",
     label: "opacity-100 delay-150",
   },
   collapsed: {
-    tile: "min-w-23",
     image: "scale-118",
     label: "opacity-0",
   },
@@ -43,6 +47,11 @@ export default function Thumbnail({
     () => stateClasses[expanded() === path ? "expanded" : "collapsed"],
   );
 
+  const target = computed(() =>
+    expanded() === path ? EXPANDED_WIDTH : COLLAPSED_WIDTH,
+  );
+  const { animate, value: width } = createEased(target, EASE_TIME);
+
   resizeThumbnail(path, ...THUMBNAIL_SIZE)
     .then((output) => setFile(Gio.File.new_for_path(output)))
     .catch((error) => console.error(`Failed to resize ${path}:`, error));
@@ -59,10 +68,9 @@ export default function Thumbnail({
       <eventcontrollerfocus onEnter={onPeek} />
       <overlay>
         <box
-          class={state.as(
-            ({ tile }) =>
-              `min-h-72 transition-[min-width] duration-560 ease-picker ${tile}`,
-          )}
+          class="min-h-72"
+          ref={animate}
+          widthRequest={width.as(Math.round)}
         />
         <picture
           class={state.as(
