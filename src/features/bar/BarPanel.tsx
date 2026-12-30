@@ -7,16 +7,18 @@ import { useTheme } from "@/hooks/useTheme";
 import { toggle } from "@/lib/requests";
 import BarButton, { type BarButtonProps } from "./BarButton";
 
-interface BarPanelProps
+export interface BarPanelProps
   extends Omit<WindowProps, "visible">,
     Pick<BarButtonProps, "icon" | "tooltipText" | "visible"> {
   children: GnimNode;
+  class?: string;
   name: string;
 }
 
 export default function BarPanel({
   application,
   children,
+  class: className = "min-w-80 rounded-[20px] p-4",
   monitor,
   name,
   ...button
@@ -45,7 +47,7 @@ export default function BarPanel({
           <overlay>
             <button actionName="window.close" focusable={false} />
             <box
-              class="glass mx-2 mt-2 min-w-80 rounded-[20px] border p-4"
+              class={`glass mx-2 mt-2 border ${className}`}
               halign={Align.END}
               onMap={alignToAnchor}
               orientation={Orientation.VERTICAL}

@@ -7,6 +7,7 @@ export const {
   Orientation,
   Overflow,
   EventControllerScrollFlags,
+  RevealerTransitionType,
 } = Gtk;
 
 export const { EllipsizeMode } = Pango;

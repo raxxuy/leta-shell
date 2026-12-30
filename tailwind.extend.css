@@ -20,6 +20,10 @@
   @apply text-foreground bg-foreground/5 hover:bg-foreground/10 focus-visible:bg-foreground/10 active:bg-foreground/20 disabled:opacity-40 min-h-8 min-w-8 rounded-full transition-colors;
 }
 
+.menu-row {
+  @apply text-foreground hover:bg-foreground/10 focus-visible:bg-foreground/10 active:bg-foreground/20 rounded-lg px-2 py-1.5 transition-colors;
+}
+
 tooltip {
   @apply bg-surface/95 mx-2.5 mt-1.25 mb-3.75 rounded-lg px-4 py-2;
 }

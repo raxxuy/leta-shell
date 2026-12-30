@@ -5,6 +5,7 @@ import Clock from "./modules/Clock";
 import ControlCenter from "./modules/ControlCenter";
 import Media from "./modules/Media";
 import Picker from "./modules/Picker";
+import SystemMenu from "./modules/SystemMenu";
 import Workspaces from "./modules/Workspaces";
 
 export default function BarWindow(props: WindowProps) {
@@ -19,7 +20,8 @@ export default function BarWindow(props: WindowProps) {
       namespace="leta-shell"
     >
       <centerbox class="glass min-h-8 border-b px-4">
-        <box slot="start">
+        <box slot="start" spacing={spacing.md} valign={Align.CENTER}>
+          <SystemMenu application={props.application} monitor={props.monitor} />
           <Workspaces />
         </box>
         <box slot="end" spacing={spacing.md} valign={Align.CENTER}>

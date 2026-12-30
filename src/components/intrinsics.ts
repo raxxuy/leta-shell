@@ -10,6 +10,7 @@ export const intrinsics = {
   eventcontrollerkey: Gtk.EventControllerKey,
   eventcontrollermotion: Gtk.EventControllerMotion,
   eventcontrollerscroll: Gtk.EventControllerScroll,
+  gestureclick: Gtk.GestureClick,
   label: Gtk.Label,
   layerwindow: LayerWindow,
   overlay: Gtk.Overlay,

@@ -43,6 +43,22 @@
             '';
           });
 
+          astal-tray = astal.packages.${system}.tray.overrideAttrs (old: {
+            propagatedBuildInputs = map (
+              dep:
+              if lib.getName dep != "appmenu-glib-translator" then
+                dep
+              else
+                dep.overrideAttrs {
+                  postPatch = ''
+                    # Menu attributes are stored as floating variants, so reading one from GJS frees it twice.
+                    sed -zEi 's/(\n[ \t]+)(g_variant_new_string\([^()]*\))\);/\1g_variant_ref_sink(\2));/g' item.c
+                    grep -q 'g_variant_ref_sink(g_variant_new_string(name))' item.c
+                  '';
+                }
+            ) old.propagatedBuildInputs;
+          });
+
           runtimeTools = [
             pkgs.dart-sass
             leta-toolkit.packages.${system}.default
@@ -78,6 +94,7 @@
               pkgs.gtk4
               pkgs.gtk4-layer-shell
               astal-hyprland
+              astal-tray
               astal.packages.${system}.mpris
               astal.packages.${system}.wireplumber
             ]

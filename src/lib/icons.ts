@@ -6,6 +6,9 @@ const lucide = (body: string) =>
   );
 
 export const icons = {
+  appWindow: lucide(
+    `<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/>`,
+  ),
   check: lucide(`<path d="M20 6 9 17l-5-5"/>`),
   chevronDown: lucide(`<path d="m6 9 6 6 6-6"/>`),
   chevronLeft: lucide(`<path d="m15 18-6-6 6-6"/>`),
@@ -14,8 +17,14 @@ export const icons = {
   circlePlay: lucide(
     `<path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/>`,
   ),
+  command: lucide(
+    `<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>`,
+  ),
   image: lucide(
     `<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>`,
+  ),
+  layoutGrid: lucide(
+    `<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>`,
   ),
   music: lucide(
     `<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>`,

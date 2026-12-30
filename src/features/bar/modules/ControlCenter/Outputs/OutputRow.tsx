@@ -22,7 +22,7 @@ export default function OutputRow({ onSelect, output }: OutputRowProps) {
 
   return (
     <button
-      class="text-foreground hover:bg-foreground/10 focus-visible:bg-foreground/10 active:bg-foreground/20 rounded-lg px-2 py-1.5 transition-colors"
+      class="menu-row"
       cursor={POINTER}
       onClicked={() => {
         output.set_is_default(true);
@@ -32,7 +32,7 @@ export default function OutputRow({ onSelect, output }: OutputRowProps) {
     >
       <box spacing={spacing.sm}>
         <label
-          class="text-sm"
+          class="text-sm font-medium"
           ellipsize={EllipsizeMode.END}
           hexpand
           label={name}
