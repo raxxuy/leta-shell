@@ -1,6 +1,6 @@
 import Gdk from "gi://Gdk?version=4.0";
 import type Gtk from "gi://Gtk?version=4.0";
-import { DirectionType } from "@/enums";
+import { DirectionType, EventSequenceState } from "@/enums";
 
 export const createEntry = () => {
   let entry: Gtk.Entry;
@@ -10,6 +10,8 @@ export const createEntry = () => {
       entry = self;
       (self.get_delegate() as Gtk.Text).action_set_enabled("menu.popup", false);
     },
+    blockMenu: (click: Gtk.GestureClick) =>
+      click.set_state(EventSequenceState.CLAIMED),
     focusEntry: () => entry.grab_focus(),
     leaveEntry: (key: number) => {
       if (key === Gdk.KEY_Tab || key === Gdk.KEY_Down) {

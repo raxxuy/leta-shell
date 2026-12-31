@@ -6,12 +6,12 @@ import Icon from "@/components/Icon";
 import type { WindowProps } from "@/components/types";
 import {
   Align,
-  EventSequenceState,
   InputHints,
   Orientation,
   Overflow,
   PropagationPhase,
 } from "@/enums";
+import { useApps } from "@/hooks/useApps";
 import { useTheme } from "@/hooks/useTheme";
 import { toggle } from "@/lib/requests";
 import AppList from "./AppList";
@@ -25,9 +25,11 @@ export default function LauncherWindow({
   application,
 }: Pick<WindowProps, "application">) {
   const { spacing } = useTheme();
+  const { countLaunch } = useApps();
 
   const { index, query, results, selected, search, select } = createSearch();
-  const { setEntry, focusEntry, leaveEntry, typeInEntry } = createEntry();
+  const { setEntry, blockMenu, focusEntry, leaveEntry, typeInEntry } =
+    createEntry();
   const { isRunning, openApp, openNew } = createOpener();
 
   const heading = query.as((text) =>
@@ -40,6 +42,7 @@ export default function LauncherWindow({
     if (!app) return;
     toggle(WINDOW_NAME, application);
     launch(app);
+    countLaunch(app);
   };
 
   const openNewOnCtrlEnter = (key: number, state: Gdk.ModifierType) => {
@@ -94,7 +97,7 @@ export default function LauncherWindow({
               <eventcontrollerfocus onEnter={() => select(0)} />
               <gestureclick
                 button={Gdk.BUTTON_SECONDARY}
-                onPressed={(self) => self.set_state(EventSequenceState.CLAIMED)}
+                onPressed={blockMenu}
                 propagationPhase={PropagationPhase.CAPTURE}
               />
               <eventcontrollerkey onKeyPressed={(_, key) => leaveEntry(key)} />

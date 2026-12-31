@@ -1,17 +1,23 @@
-import Gio from "gi://Gio?version=2.0";
 import GioUnix from "gi://GioUnix?version=2.0";
-import { sortBy } from "es-toolkit";
+import { orderBy } from "es-toolkit";
 
-export const findApps = (query: string) => {
-  const apps = (Gio.AppInfo.get_all() as GioUnix.DesktopAppInfo[]).filter(
-    (app) => app.should_show() && !app.get_boolean("Terminal"),
+export const findApps = (
+  installed: GioUnix.DesktopAppInfo[],
+  launches: Record<string, number>,
+  query: string,
+) => {
+  const apps = orderBy(
+    installed.filter((app) => !app.get_boolean("Terminal")),
+    [
+      (app) => launches[app.get_id() as string] ?? 0,
+      (app) => app.get_name().toLowerCase(),
+    ],
+    ["desc", "asc"],
   );
 
-  if (!query.trim()) {
-    return sortBy(apps, [(app) => app.get_name().toLowerCase()]);
-  }
+  if (!query.trim()) return apps;
 
-  return GioUnix.DesktopAppInfo.search(query)
-    .flat()
-    .flatMap((id) => apps.find((app) => app.get_id() === id) ?? []);
+  return GioUnix.DesktopAppInfo.search(query).flatMap((ids) =>
+    apps.filter((app) => ids.includes(app.get_id() as string)),
+  );
 };
