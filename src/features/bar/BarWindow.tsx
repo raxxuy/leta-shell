@@ -3,6 +3,7 @@ import { Align } from "@/enums";
 import { useTheme } from "@/hooks/useTheme";
 import Clock from "./modules/Clock";
 import ControlCenter from "./modules/ControlCenter";
+import Launcher from "./modules/Launcher";
 import Media from "./modules/Media";
 import Picker from "./modules/Picker";
 import SystemMenu from "./modules/SystemMenu";
@@ -26,6 +27,7 @@ export default function BarWindow(props: WindowProps) {
         </box>
         <box slot="end" spacing={spacing.md} valign={Align.CENTER}>
           <Media application={props.application} monitor={props.monitor} />
+          <Launcher application={props.application} />
           <Picker application={props.application} />
           <ControlCenter
             application={props.application}

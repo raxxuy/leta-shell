@@ -1,6 +1,7 @@
 import { sample } from "es-toolkit";
 import { computed, createState, For } from "gnim";
 import CloseOnEscape from "@/components/CloseOnEscape";
+import EmptyState from "@/components/EmptyState";
 import Icon from "@/components/Icon";
 import IconButton from "@/components/IconButton";
 import type { WindowProps } from "@/components/types";
@@ -15,7 +16,6 @@ import { useTheme } from "@/hooks/useTheme";
 import { useWallpaper } from "@/hooks/useWallpaper";
 import { VISIBLE_COUNT } from "./constants";
 import { createSlidingWindow } from "./createSlidingWindow";
-import EmptyState from "./EmptyState";
 import Thumbnail from "./Thumbnail";
 
 export default function PickerWindow({
@@ -106,7 +106,11 @@ export default function PickerWindow({
             )}
           </For>
           <box visible={images.as(({ length }) => !length)}>
-            <EmptyState />
+            <EmptyState
+              hint="Add images to one of the source folders in wallpaper.json"
+              icon="image"
+              title="No wallpapers found"
+            />
           </box>
         </box>
         <centerbox class="min-h-14">

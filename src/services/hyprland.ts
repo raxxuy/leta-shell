@@ -34,6 +34,13 @@ export default class HyprlandService extends BaseService {
     );
   }
 
+  focusWindow(address: string): void {
+    this.internal.dispatch(
+      `hl.dsp.focus({ window = "address:0x${address}" })`,
+      "",
+    );
+  }
+
   logOut(): void {
     this.internal.dispatch("hl.dsp.exit()", "");
   }

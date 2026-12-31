@@ -4,8 +4,13 @@ import Pango from "gi://Pango?version=1.0";
 export const {
   Align,
   ContentFit,
+  EventSequenceState,
+  InputHints,
+  DirectionType,
   Orientation,
   Overflow,
+  PolicyType,
+  PropagationPhase,
   EventControllerScrollFlags,
   RevealerTransitionType,
 } = Gtk;

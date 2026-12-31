@@ -6,6 +6,7 @@ export const useHyprland = () => {
 
   return {
     ...createBindings(service.internal, {
+      clients: true,
       focusedClient: {
         address: true,
         class: true,
@@ -17,6 +18,7 @@ export const useHyprland = () => {
     }),
     controlWindow: (action: WindowAction) => service.controlWindow(action),
     focusApp: (name: string) => service.focusApp(name),
+    focusWindow: (address: string) => service.focusWindow(address),
     focusWorkspace: (id: number) => service.focusWorkspace(id),
     logOut: () => service.logOut(),
   };

@@ -1,5 +1,6 @@
 import Gdk from "gi://Gdk?version=4.0";
 import Gio from "gi://Gio?version=2.0";
+import GLib from "gi://GLib?version=2.0";
 import Gtk from "gi://Gtk?version=4.0";
 import { createState, For, render, subscribe } from "gnim";
 import { register } from "gnim/gobject";
@@ -7,6 +8,7 @@ import { AppRenderer } from "./components/renderer";
 import type { WindowProps } from "./components/types";
 import { APP_ID } from "./constants";
 import BarWindow from "./features/bar/BarWindow";
+import LauncherWindow from "./features/launcher/LauncherWindow";
 import PickerWindow from "./features/wallpaper/picker/PickerWindow";
 import WallpaperWindow from "./features/wallpaper/WallpaperWindow";
 import { handleRequest } from "./lib/requests";
@@ -43,6 +45,8 @@ export class App extends Gtk.Application {
     const display = Gdk.Display.get_default();
     if (!display) throw new Error("No display available");
 
+    GLib.chdir(GLib.get_home_dir());
+
     const config = ConfigService.get_default();
     const { path } = WallpaperService.get_default();
 
@@ -73,6 +77,7 @@ const Windows = ({
   ...props
 }: Omit<WindowProps, "monitor"> & { display: Gdk.Display }) => (
   <>
+    <LauncherWindow application={props.application} />
     <PickerWindow application={props.application} />
     <For each={display.get_monitors()}>
       {(monitor: Gdk.Monitor) => (
