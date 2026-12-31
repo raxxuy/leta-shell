@@ -6,11 +6,12 @@ import { useTheme } from "@/hooks/useTheme";
 const KEY_CLASS = "bg-foreground/10 text-foreground min-h-5 rounded-md px-1.5";
 
 interface FooterProps {
+  canOpenNew: Accessor<boolean>;
   count: Accessor<number>;
   running: Accessor<boolean>;
 }
 
-export default function Footer({ count, running }: FooterProps) {
+export default function Footer({ canOpenNew, count, running }: FooterProps) {
   const { spacing } = useTheme();
 
   const total = computed(() => `${count()} ${count() === 1 ? "app" : "apps"}`);
@@ -23,7 +24,7 @@ export default function Footer({ count, running }: FooterProps) {
     {
       ctrl: true,
       label: "New Window",
-      visible: running,
+      visible: canOpenNew,
     },
     {
       ctrl: false,

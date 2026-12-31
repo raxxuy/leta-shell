@@ -30,13 +30,16 @@ export default function LauncherWindow({
   const { index, query, results, selected, search, select } = createSearch();
   const { setEntry, blockMenu, focusEntry, leaveEntry, typeInEntry } =
     createEntry();
-  const { isRunning, openApp, openNew } = createOpener();
+  const { findWindow, findNewWindowAction, openApp, openNew } = createOpener();
 
   const heading = query.as((text) =>
     text.trim() ? "Results" : "Applications",
   );
 
-  const running = computed(() => isRunning(selected()));
+  const running = computed(() => !!findWindow(selected()));
+  const canOpenNew = computed(
+    () => running() && !!findNewWindowAction(selected()),
+  );
 
   const open = (app?: GioUnix.DesktopAppInfo, launch = openApp) => {
     if (!app) return;
@@ -122,6 +125,7 @@ export default function LauncherWindow({
             />
           </box>
           <Footer
+            canOpenNew={canOpenNew}
             count={results.as(({ length }) => length)}
             running={running}
           />
