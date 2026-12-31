@@ -8,6 +8,17 @@ writing any code. Heed deprecation notices.
 
 # Writing code here
 
+## Before writing code
+
+- Read the actual codebase first, not only the file you will change. Open the
+  closest existing features in full: components, constants, helpers and styles.
+- Before coding, name what you will reuse from them: structure, naming, sizes,
+  spacing, colors, state maps, easing and transitions.
+- Match their level of detail. New UI needs the same care as the wallpaper
+  picker: motion, hover and selected states, and a real empty state.
+- For UI, compare a screenshot with an existing feature before calling it done.
+  If it looks plainer or out of place, it is not finished.
+
 ## Code style
 
 - Write the least code that fully does the job. Before writing anything, look for
@@ -21,6 +32,7 @@ writing any code. Heed deprecation notices.
   components in the same file are arrow functions.
 - Loop over lists with `forEach`. Use `for...of` only when the loop needs `await`,
   `break` or an early `return`, or when its body is a single assignment.
+- Listen to signals with `connectSignal`, never `.connect()`.
 - Destructure objects when it removes repetition
   (`const { connector } = monitor`), not for a single use.
 
@@ -43,7 +55,9 @@ writing any code. Heed deprecation notices.
   hooks, `App.tsx` (lifecycle) and non-UI code (services, request handlers) may
   call `XService.get_default()`.
 - UI code never disposes a service.
-- Services read and write config through `@/config/store`.
+- Services read and write config through `@/config/store`, and state through
+  `@/state`. Config is what a settings panel would change. State is what the shell
+  remembers by itself, like launch counts.
 - Service hooks always live in `src/hooks/`, even with one user. Name them after
   what the UI needs (`useTheme`, not `useConfig`).
 - Keep hooks thin: expose accessors and wrap methods, no feature-specific logic.
